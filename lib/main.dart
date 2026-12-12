@@ -100,11 +100,12 @@ FixResult fixTranscript(String input) {
       buffer.write(input[i]);
       i++;
     } else {
-      final to = kDictionary[matched]!;
+      final key = matched;
+      final to = kDictionary[key]!;
       buffer.write(to);
       hits++;
-      changeMap.putIfAbsent(matched, () => FixChange(matched, to)).count++;
-      i += matched.length;
+      changeMap.putIfAbsent(key, () => FixChange(key, to)).count++;
+      i += key.length;
     }
   }
   return FixResult(buffer.toString(), hits, changeMap.values.toList());
