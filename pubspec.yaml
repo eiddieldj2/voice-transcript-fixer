@@ -1,0 +1,14 @@
+name: voice_transcript_fixer
+description: "语音转录修正器：粘贴被语音识别搞乱的转录，一键修正技术术语。"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
