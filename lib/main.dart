@@ -1,10 +1,14 @@
+import 'dart:convert';
+import 'dart:html' as html;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// 语音转录修正器 — Day 1 v1
+/// 语音转录修正器
 /// 粘贴被语音识别搞乱的转录 → 本地词典修正 → 复制走。
-/// 无登录、无后端。词典只收无歧义的长词条（档 1），
+/// 无登录、无后端。内置词典只收无歧义的长词条（档 1），
 /// 2 字短词条口述验证后再加，宁可少修不可错修。
+/// 用户可添加自己的词条，存在浏览器 localStorage，不上传。
 void main() => runApp(const FixerApp());
 
 /// 误识别写法 → 正确术语。同一术语的多个候选写法都保留，
@@ -63,6 +67,27 @@ const Map<String, String> kDictionary = {
   '麦克迷你': 'Mac mini',
 };
 
+const String _kCustomTermsKey = 'custom_terms_v1';
+
+Map<String, String> loadCustomTerms() {
+  try {
+    final raw = html.window.localStorage[_kCustomTermsKey];
+    if (raw == null || raw.isEmpty) return {};
+    final decoded = jsonDecode(raw) as Map<String, dynamic>;
+    return decoded.map((k, v) => MapEntry(k, v.toString()));
+  } catch (_) {
+    return {};
+  }
+}
+
+void saveCustomTerms(Map<String, String> terms) {
+  try {
+    html.window.localStorage[_kCustomTermsKey] = jsonEncode(terms);
+  } catch (_) {
+    // localStorage 不可用时静默失败，本次会话内仍然生效。
+  }
+}
+
 class FixChange {
   FixChange(this.from, this.to);
   final String from;
@@ -81,8 +106,8 @@ class FixResult {
 /// 坑：「吉特哈布」包含「吉特」、「威吉特」也含「吉特」，
 /// 必须先匹配长词条，否则会出「Git哈布」「威Git特」。
 /// 单趟扫描还保证替换后的文本不会被二次匹配。
-FixResult fixTranscript(String input) {
-  final keys = kDictionary.keys.toList()
+FixResult fixTranscript(String input, Map<String, String> dictionary) {
+  final keys = dictionary.keys.toList()
     ..sort((a, b) => b.length.compareTo(a.length));
   final buffer = StringBuffer();
   final changeMap = <String, FixChange>{};
@@ -101,7 +126,7 @@ FixResult fixTranscript(String input) {
       i++;
     } else {
       final key = matched;
-      final to = kDictionary[key]!;
+      final to = dictionary[key]!;
       buffer.write(to);
       hits++;
       changeMap.putIfAbsent(key, () => FixChange(key, to)).count++;
@@ -140,18 +165,48 @@ class FixerPage extends StatefulWidget {
 
 class _FixerPageState extends State<FixerPage> {
   final _input = TextEditingController();
+  final _customFrom = TextEditingController();
+  final _customTo = TextEditingController();
   FixResult? _result;
   final List<String> _recent = [];
+  Map<String, String> _customTerms = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _customTerms = loadCustomTerms();
+  }
+
+  Map<String, String> get _dictionary => {...kDictionary, ..._customTerms};
 
   void _fix() {
     final text = _input.text.trim();
     if (text.isEmpty) return;
-    final result = fixTranscript(text);
+    final result = fixTranscript(text, _dictionary);
     setState(() {
       _result = result;
       _recent.insert(0, result.output);
       if (_recent.length > 5) _recent.removeLast();
     });
+  }
+
+  void _addCustomTerm() {
+    final from = _customFrom.text.trim();
+    final to = _customTo.text.trim();
+    if (from.isEmpty || to.isEmpty || from == to) return;
+    setState(() {
+      _customTerms = {..._customTerms, from: to};
+      _customFrom.clear();
+      _customTo.clear();
+    });
+    saveCustomTerms(_customTerms);
+  }
+
+  void _removeCustomTerm(String from) {
+    setState(() {
+      _customTerms = {..._customTerms}..remove(from);
+    });
+    saveCustomTerms(_customTerms);
   }
 
   Future<void> _copy() async {
@@ -177,9 +232,11 @@ class _FixerPageState extends State<FixerPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Text(
-                  '粘贴被语音识别搞乱的转录，一键修正技术术语。',
-                  style: TextStyle(fontSize: 15),
+                Text(
+                  '粘贴被语音识别搞乱的转录，一键修正技术术语。'
+                  '内置词典 ${kDictionary.length} 条'
+                  '${_customTerms.isEmpty ? '' : '，我的词条 ${_customTerms.length} 条'}。',
+                  style: const TextStyle(fontSize: 15),
                 ),
                 const SizedBox(height: 12),
                 TextField(
@@ -258,6 +315,65 @@ class _FixerPageState extends State<FixerPage> {
                       ],
                     ),
                   ],
+                ],
+                const SizedBox(height: 24),
+                const Text(
+                  '我的词条',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 4),
+                const Text(
+                  '把你常被转录搞乱的词加进来，存在这台设备的浏览器里，不上传。',
+                  style: TextStyle(fontSize: 13, color: Colors.grey),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        controller: _customFrom,
+                        decoration: const InputDecoration(
+                          hintText: '误识别写法，如 扣密特',
+                          border: OutlineInputBorder(),
+                          isDense: true,
+                        ),
+                      ),
+                    ),
+                    const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 8),
+                      child: Icon(Icons.arrow_forward, size: 18),
+                    ),
+                    Expanded(
+                      child: TextField(
+                        controller: _customTo,
+                        decoration: const InputDecoration(
+                          hintText: '正确术语，如 commit',
+                          border: OutlineInputBorder(),
+                          isDense: true,
+                        ),
+                        onSubmitted: (_) => _addCustomTerm(),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    FilledButton.tonal(
+                      onPressed: _addCustomTerm,
+                      child: const Text('添加'),
+                    ),
+                  ],
+                ),
+                if (_customTerms.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final e in _customTerms.entries)
+                        Chip(
+                          label: Text('${e.key} → ${e.value}'),
+                          onDeleted: () => _removeCustomTerm(e.key),
+                        ),
+                    ],
+                  ),
                 ],
                 if (_recent.length > 1) ...[
                   const SizedBox(height: 24),
