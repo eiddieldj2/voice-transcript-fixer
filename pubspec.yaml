@@ -1,7 +1,9 @@
 name: voice_transcript_fixer
-description: "语音转录修正器：粘贴被语音识别搞乱的转录，一键修正技术术语。"
+description: "Fix garbled technical terms in Chinese voice transcripts — paste, fix, copy. 语音转录修正器。"
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.1.0+2
+homepage: https://eiddieldj2.github.io/voice-transcript-fixer/
+repository: https://github.com/eiddieldj2/voice-transcript-fixer
 
 environment:
   sdk: ^3.5.0
