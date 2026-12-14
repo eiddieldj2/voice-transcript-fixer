@@ -76,6 +76,7 @@ Real samples go straight into the dictionary. See
 ```bash
 flutter pub get
 flutter run -d chrome
+flutter test   # replacement-logic unit tests
 ```
 
 ## Deploy

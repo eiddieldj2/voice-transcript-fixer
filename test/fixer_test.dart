@@ -1,0 +1,65 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:voice_transcript_fixer/fixer.dart';
+
+void main() {
+  group('fixTranscript with the built-in dictionary', () {
+    test('demo sentence fixes 5 terms', () {
+      final result = fixTranscript(kDemoSentence, kDictionary);
+
+      expect(result.hits, 5);
+      expect(
+        result.output,
+        '我用Flutter写页面，Codex负责写代码，Tailscale连回家里的机器，'
+        '代码推到GitHub，用worktree开分支。',
+      );
+    });
+
+    test('longest match wins: 威吉特 and 吉特哈布 are not split', () {
+      // Both contain 吉特 (Git); shortest-first matching would produce
+      // 威Git特 / Git哈布.
+      final result = fixTranscript('威吉特推到吉特哈布', kDictionary);
+
+      expect(result.hits, 2);
+      expect(result.output, 'widget推到GitHub');
+    });
+
+    test('ordinary Chinese text is left untouched (0 hits)', () {
+      const input = '今天天气不错，我们下午去公园散步，顺便买点水果。';
+      final result = fixTranscript(input, kDictionary);
+
+      expect(result.hits, 0);
+      expect(result.output, input);
+      expect(result.changes, isEmpty);
+    });
+
+    test('repeated terms count every hit but one change entry', () {
+      final result = fixTranscript('弗拉特和弗拉特', kDictionary);
+
+      expect(result.hits, 2);
+      expect(result.changes, hasLength(1));
+      expect(result.changes.single.count, 2);
+    });
+  });
+
+  group('custom terms', () {
+    test('custom terms merge over the built-in dictionary', () {
+      final dictionary = {...kDictionary, '我的项目': 'MyProject'};
+      final result = fixTranscript('打开我的项目，用弗拉特写', dictionary);
+
+      expect(result.hits, 2);
+      expect(result.output, '打开MyProject，用Flutter写');
+    });
+
+    test('a custom term overrides a built-in entry', () {
+      final dictionary = {...kDictionary, '弗拉特': 'Flutter (custom)'};
+      final result = fixTranscript('用弗拉特写页面', dictionary);
+
+      expect(result.output, '用Flutter (custom)写页面');
+    });
+  });
+
+  test('built-in dictionary stays at the documented size', () {
+    // README documents 51 entries; update both together.
+    expect(kDictionary.length, 51);
+  });
+}

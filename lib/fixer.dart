@@ -1,0 +1,114 @@
+/// Pure correction logic for the voice transcript fixer.
+///
+/// This library has no Flutter or web dependencies so it can be unit
+/// tested on any platform (see `test/fixer_test.dart`). The UI in
+/// `main.dart` imports it; custom-term persistence stays in `main.dart`.
+library;
+
+/// 误识别写法 → 正确术语。同一术语的多个候选写法都保留，
+/// 哪个被真实转录命中就留哪个。
+const Map<String, String> kDictionary = {
+  '弗拉特': 'Flutter',
+  '福拉特': 'Flutter',
+  '威吉特': 'widget',
+  '吉特哈布': 'GitHub',
+  '哥特哈布': 'GitHub',
+  '吉哈布': 'GitHub',
+  '盖特哈伯': 'GitHub',
+  '扣密特': 'commit',
+  '布兰奇': 'branch',
+  '沃克特瑞': 'worktree',
+  '沃克垂': 'worktree',
+  '扣得克斯': 'Codex',
+  '考德克斯': 'Codex',
+  '安提格拉维蒂': 'Antigravity',
+  '安替格拉维蒂': 'Antigravity',
+  '欧朋艾': 'OpenAI',
+  '欧盆AI': 'OpenAI',
+  '查特吉皮提': 'ChatGPT',
+  '杰米奈': 'Gemini',
+  '杰米尼': 'Gemini',
+  '普朗普特': 'prompt',
+  '埃金特': 'agent',
+  '泰尔斯凯尔': 'Tailscale',
+  '泰斯克尔': 'Tailscale',
+  '威二瑞': 'v2ray',
+  '埃克斯瑞': 'Xray',
+  '威皮恩': 'VPN',
+  '迪恩埃斯': 'DNS',
+  '埃斯埃斯艾池': 'SSH',
+  '艾皮艾': 'API',
+  '哈特普': 'HTTP',
+  '埃斯迪凯': 'SDK',
+  '迪普罗伊': 'deploy',
+  '里纳克斯': 'Linux',
+  '乌班图': 'Ubuntu',
+  '麦克欧斯': 'macOS',
+  '艾欧斯': 'iOS',
+  '瑞斯特': 'Rust',
+  '泰普斯克瑞普特': 'TypeScript',
+  '杰瓦斯克瑞普特': 'JavaScript',
+  '瑞艾克特': 'React',
+  '艾迪伊': 'IDE',
+  '威爱斯扣的': 'VS Code',
+  '维埃斯扣德': 'VS Code',
+  '科特林': 'Kotlin',
+  '格拉德尔': 'Gradle',
+  '克劳德弗莱尔': 'Cloudflare',
+  '奥拉克尔': 'Oracle',
+  '维莱斯': 'VLESS',
+  '影子火箭': 'Shadowrocket',
+  '麦克迷你': 'Mac mini',
+};
+
+class FixChange {
+  FixChange(this.from, this.to);
+  final String from;
+  final String to;
+  int count = 0;
+}
+
+class FixResult {
+  FixResult(this.output, this.hits, this.changes);
+  final String output;
+  final int hits;
+  final List<FixChange> changes;
+}
+
+/// 最长词条优先的单趟扫描替换。
+/// 坑：「吉特哈布」包含「吉特」、「威吉特」也含「吉特」，
+/// 必须先匹配长词条，否则会出「Git哈布」「威Git特」。
+/// 单趟扫描还保证替换后的文本不会被二次匹配。
+FixResult fixTranscript(String input, Map<String, String> dictionary) {
+  final keys = dictionary.keys.toList()
+    ..sort((a, b) => b.length.compareTo(a.length));
+  final buffer = StringBuffer();
+  final changeMap = <String, FixChange>{};
+  var hits = 0;
+  var i = 0;
+  while (i < input.length) {
+    String? matched;
+    for (final key in keys) {
+      if (input.startsWith(key, i)) {
+        matched = key;
+        break;
+      }
+    }
+    if (matched == null) {
+      buffer.write(input[i]);
+      i++;
+    } else {
+      final key = matched;
+      final to = dictionary[key]!;
+      buffer.write(to);
+      hits++;
+      changeMap.putIfAbsent(key, () => FixChange(key, to)).count++;
+      i += key.length;
+    }
+  }
+  return FixResult(buffer.toString(), hits, changeMap.values.toList());
+}
+
+const String kDemoSentence =
+    '我用弗拉特写页面，扣得克斯负责写代码，泰尔斯凯尔连回家里的机器，'
+    '代码推到吉特哈布，用沃克特瑞开分支。';

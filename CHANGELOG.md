@@ -3,6 +3,20 @@
 All notable changes to this project are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [Unreleased]
+
+### Added
+
+- Unit tests for the replacement logic (`test/fixer_test.dart`): demo
+  sentence (5 hits), longest-match guard for 威吉特/吉特哈布 (2 hits),
+  untouched ordinary text (0 hits), and custom-term merge/override
+
+### Changed
+
+- Extracted the dictionary and `fixTranscript` into `lib/fixer.dart`, a
+  pure Dart library with no Flutter/web imports, so the logic is testable
+  off the web; the UI in `lib/main.dart` is unchanged
+
 ## [1.1.0] - 2026-12-14
 
 ### Added
