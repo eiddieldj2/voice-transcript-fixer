@@ -32,6 +32,19 @@ void main() {
       expect(result.changes, isEmpty);
     });
 
+    test('newer long entries fix GitLab/Kubernetes/Redis/Node.js', () {
+      final result = fixTranscript(
+        '代码在吉特拉布，库伯内特斯里跑瑞迪斯，诺德杰艾斯写接口',
+        kDictionary,
+      );
+
+      expect(result.hits, 4);
+      expect(
+        result.output,
+        '代码在GitLab，Kubernetes里跑Redis，Node.js写接口',
+      );
+    });
+
     test('repeated terms count every hit but one change entry', () {
       final result = fixTranscript('弗拉特和弗拉特', kDictionary);
 
@@ -59,7 +72,7 @@ void main() {
   });
 
   test('built-in dictionary stays at the documented size', () {
-    // README documents 51 entries; update both together.
-    expect(kDictionary.length, 51);
+    // README documents 59 entries; update both together.
+    expect(kDictionary.length, 59);
   });
 }
