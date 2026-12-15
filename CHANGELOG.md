@@ -7,6 +7,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ### Added
 
+- 8 dictionary entries (51 → 59): GitLab, Kubernetes, Redis, MongoDB,
+  Tailwind, Node.js, Next.js, Supabase — all unambiguous long forms,
+  following 宁可少修不可错修
 - Unit tests for the replacement logic (`test/fixer_test.dart`): demo
   sentence (5 hits), longest-match guard for 威吉特/吉特哈布 (2 hits),
   untouched ordinary text (0 hits), and custom-term merge/override
