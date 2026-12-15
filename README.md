@@ -35,9 +35,10 @@ Paste the transcript, hit **修正 (Fix)**, copy the result:
   They are stored in your browser's `localStorage`, never uploaded, and
   merged over the built-in dictionary.
 - **Recent history** — your last few fixes, one click to re-copy.
-- **Built-in dictionary** — 51 entries covering Flutter/Dart, Git/GitHub,
-  AI tools (Codex, ChatGPT, Gemini, OpenAI…), networking (Tailscale, VPN,
-  DNS, SSH…), and common dev vocabulary.
+- **Built-in dictionary** — 59 entries covering Flutter/Dart, Git/GitHub/
+  GitLab, AI tools (Codex, ChatGPT, Gemini, OpenAI…), networking
+  (Tailscale, VPN, DNS, SSH…), and common dev vocabulary (Kubernetes,
+  Redis, MongoDB, Tailwind, Node.js, Next.js, Supabase…).
 
 ## How it works
 
