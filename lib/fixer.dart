@@ -15,6 +15,7 @@ const Map<String, String> kDictionary = {
   '哥特哈布': 'GitHub',
   '吉哈布': 'GitHub',
   '盖特哈伯': 'GitHub',
+  '吉特拉布': 'GitLab',
   '扣密特': 'commit',
   '布兰奇': 'branch',
   '沃克特瑞': 'worktree',
@@ -59,6 +60,13 @@ const Map<String, String> kDictionary = {
   '维莱斯': 'VLESS',
   '影子火箭': 'Shadowrocket',
   '麦克迷你': 'Mac mini',
+  '库伯内特斯': 'Kubernetes',
+  '瑞迪斯': 'Redis',
+  '蒙哥迪比': 'MongoDB',
+  '泰尔文德': 'Tailwind',
+  '诺德杰艾斯': 'Node.js',
+  '尼克斯特杰艾斯': 'Next.js',
+  '苏帕贝斯': 'Supabase',
 };
 
 class FixChange {
