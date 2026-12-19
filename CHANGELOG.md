@@ -7,6 +7,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ### Added
 
+- Dictionary-sample issue template
+  (`.github/ISSUE_TEMPLATE/dictionary-sample.yml`): a structured form
+  collecting 误识别写法 / 正确术语 / 原句 / 来源， so real garbled samples
+  arrive with the context needed to judge false-positive risk
 - Inline highlighting of corrected terms in the result: `fixTranscript`
   now also returns `segments` (untouched text vs. corrected terms), and
   the UI renders corrected terms bold on a highlighted background so
