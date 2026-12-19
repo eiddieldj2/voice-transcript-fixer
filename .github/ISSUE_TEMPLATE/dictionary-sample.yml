@@ -1,0 +1,52 @@
+name: Dictionary sample · 词典样本
+description: Report a real voice-transcription mis-recognition so it can be added to the built-in dictionary. 报告真实的语音误识别样本，以便加入内置词典。
+title: "[dictionary] "
+labels: ["dictionary"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The dictionary grows from **real samples**, not guesses — see
+        [CONTRIBUTING.md](../../blob/main/CONTRIBUTING.md).
+        Philosophy: **宁可少修，不可错修** (better to miss a fix than make a wrong one).
+  - type: input
+    id: garbled
+    attributes:
+      label: 误识别写法 · Garbled text as recognized
+      description: Exactly what the speech recognizer produced, e.g. `弗拉特`.
+      placeholder: 弗拉特
+    validations:
+      required: true
+  - type: input
+    id: correct
+    attributes:
+      label: 正确术语 · Term you actually said
+      description: The technical term you meant, e.g. `Flutter`.
+      placeholder: Flutter
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: 原句 · Full sentence (if you have it)
+      description: The whole recognized sentence helps check the entry won't false-positive inside normal Chinese text.
+      placeholder: 我用弗拉特写页面……
+    validations:
+      required: false
+  - type: input
+    id: source
+    attributes:
+      label: 来源 · App / engine
+      description: Which app or engine produced it (WeChat, iOS dictation, Whisper, …), if you know.
+      placeholder: iOS dictation
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认 · Before submitting
+      options:
+        - label: This is a real sample from my own transcript, not a guessed sound-alike. 这是我真实转录里的样本，不是猜的谐音。
+          required: true
+        - label: The garbled form does not appear inside ordinary Chinese words (or I noted where it does). 误识别写法不会出现在普通中文词里（如会，我已注明）。
+          required: false
