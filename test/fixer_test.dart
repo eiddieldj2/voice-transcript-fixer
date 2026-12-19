@@ -45,6 +45,28 @@ void main() {
       );
     });
 
+    test('segments join back to output and mark corrections', () {
+      final result = fixTranscript(kDemoSentence, kDictionary);
+
+      expect(result.segments.map((s) => s.text).join(), result.output);
+      final corrected =
+          result.segments.where((s) => s.isCorrection).toList();
+      expect(corrected, hasLength(result.hits));
+      expect(
+        corrected.map((s) => s.text),
+        ['Flutter', 'Codex', 'Tailscale', 'GitHub', 'worktree'],
+      );
+    });
+
+    test('untouched text is a single plain segment', () {
+      const input = '今天天气不错，我们下午去公园散步。';
+      final result = fixTranscript(input, kDictionary);
+
+      expect(result.segments, hasLength(1));
+      expect(result.segments.single.text, input);
+      expect(result.segments.single.isCorrection, isFalse);
+    });
+
     test('repeated terms count every hit but one change entry', () {
       final result = fixTranscript('弗拉特和弗拉特', kDictionary);
 

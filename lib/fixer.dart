@@ -76,11 +76,22 @@ class FixChange {
   int count = 0;
 }
 
+/// One piece of the corrected output: either untouched text or a
+/// corrected term. Joining every segment's [text] reproduces
+/// [FixResult.output]; the UI highlights segments where
+/// [isCorrection] is true so users can spot what changed inline.
+class FixSegment {
+  FixSegment(this.text, {this.isCorrection = false});
+  final String text;
+  final bool isCorrection;
+}
+
 class FixResult {
-  FixResult(this.output, this.hits, this.changes);
+  FixResult(this.output, this.hits, this.changes, this.segments);
   final String output;
   final int hits;
   final List<FixChange> changes;
+  final List<FixSegment> segments;
 }
 
 /// 最长词条优先的单趟扫描替换。
@@ -91,9 +102,18 @@ FixResult fixTranscript(String input, Map<String, String> dictionary) {
   final keys = dictionary.keys.toList()
     ..sort((a, b) => b.length.compareTo(a.length));
   final buffer = StringBuffer();
+  final plain = StringBuffer();
+  final segments = <FixSegment>[];
   final changeMap = <String, FixChange>{};
   var hits = 0;
   var i = 0;
+
+  void flushPlain() {
+    if (plain.isEmpty) return;
+    segments.add(FixSegment(plain.toString()));
+    plain.clear();
+  }
+
   while (i < input.length) {
     String? matched;
     for (final key in keys) {
@@ -104,17 +124,26 @@ FixResult fixTranscript(String input, Map<String, String> dictionary) {
     }
     if (matched == null) {
       buffer.write(input[i]);
+      plain.write(input[i]);
       i++;
     } else {
       final key = matched;
       final to = dictionary[key]!;
       buffer.write(to);
+      flushPlain();
+      segments.add(FixSegment(to, isCorrection: true));
       hits++;
       changeMap.putIfAbsent(key, () => FixChange(key, to)).count++;
       i += key.length;
     }
   }
-  return FixResult(buffer.toString(), hits, changeMap.values.toList());
+  flushPlain();
+  return FixResult(
+    buffer.toString(),
+    hits,
+    changeMap.values.toList(),
+    segments,
+  );
 }
 
 const String kDemoSentence =

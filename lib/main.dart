@@ -188,8 +188,23 @@ class _FixerPageState extends State<FixerPage> {
                       ),
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: SelectableText(
-                      result.output,
+                    child: SelectableText.rich(
+                      TextSpan(
+                        children: [
+                          for (final segment in result.segments)
+                            TextSpan(
+                              text: segment.text,
+                              style: segment.isCorrection
+                                  ? TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      backgroundColor: Theme.of(context)
+                                          .colorScheme
+                                          .primaryContainer,
+                                    )
+                                  : null,
+                            ),
+                        ],
+                      ),
                       style: const TextStyle(fontSize: 16, height: 1.5),
                     ),
                   ),

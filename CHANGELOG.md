@@ -7,6 +7,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ### Added
 
+- Inline highlighting of corrected terms in the result: `fixTranscript`
+  now also returns `segments` (untouched text vs. corrected terms), and
+  the UI renders corrected terms bold on a highlighted background so
+  changes are visible in place, not only in the chips below
 - 8 dictionary entries (51 → 59): GitLab, Kubernetes, Redis, MongoDB,
   Tailwind, Node.js, Next.js, Supabase — all unambiguous long forms,
   following 宁可少修不可错修
