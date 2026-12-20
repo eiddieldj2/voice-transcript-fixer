@@ -7,6 +7,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ### Added
 
+- README examples section: three more verified dictation sentences
+  (backend/infra, AI tools, mobile/OS — 4/4/5 hits) with before/after,
+  plus a direct link to the dictionary-sample issue template from
+  Contributing; the feature list now also mentions inline highlighting
+
 - Dictionary-sample issue template
   (`.github/ISSUE_TEMPLATE/dictionary-sample.yml`): a structured form
   collecting 误识别写法 / 正确术语 / 原句 / 来源， so real garbled samples
