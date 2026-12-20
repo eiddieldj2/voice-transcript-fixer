@@ -28,8 +28,9 @@ Paste the transcript, hit **修正 (Fix)**, copy the result:
 
 > 我用**Flutter**写页面，**Codex**负责写代码，**Tailscale**连回家里的机器，代码推到**GitHub**，用**worktree**开分支。
 
-- **Transparent corrections** — every replacement is shown as a chip
-  (`弗拉特 → Flutter`), never a silent edit. You see exactly what changed.
+- **Transparent corrections** — corrected terms are highlighted inline in
+  the result and also listed as chips (`弗拉特 → Flutter`), never a silent
+  edit. You see exactly what changed, and where.
 - **Hit count** — tells you how many terms were fixed.
 - **Custom terms** — add your own mis-recognition → correct-term pairs.
   They are stored in your browser's `localStorage`, never uploaded, and
@@ -39,6 +40,22 @@ Paste the transcript, hit **修正 (Fix)**, copy the result:
   GitLab, AI tools (Codex, ChatGPT, Gemini, OpenAI…), networking
   (Tailscale, VPN, DNS, SSH…), and common dev vocabulary (Kubernetes,
   Redis, MongoDB, Tailwind, Node.js, Next.js, Supabase…).
+
+## Examples 示例
+
+More dictation sentences the built-in dictionary fixes today (hit counts
+verified against the replacement logic; ordinary Chinese text is left
+untouched — 0 hits):
+
+| Garbled transcript 误识别原文 | Fixed 修正后 | Hits |
+| --- | --- | --- |
+| 把服务**迪普罗伊**到**库伯内特斯**，缓存用**瑞迪斯**，数据库用**蒙哥迪比**。 | 把服务 **deploy** 到 **Kubernetes**，缓存用 **Redis**，数据库用 **MongoDB**。 | 4 |
+| 让**埃金特**先写**普朗普特**，再用**查特吉皮提**和**杰米奈**对比一下。 | 让 **agent** 先写 **prompt**，再用 **ChatGPT** 和 **Gemini** 对比一下。 | 4 |
+| **科特林**和**格拉德尔**在**乌班图**上跑，**麦克欧斯**上调**艾欧斯**的包。 | **Kotlin** 和 **Gradle** 在 **Ubuntu** 上跑，**macOS** 上调 **iOS** 的包。 | 5 |
+
+Heard a term get mangled differently? That real sample is exactly what the
+dictionary needs — see [Contributing](#contributing) below.
+你听到的误识别写法不一样？那正是词典需要的真实样本，见下方 Contributing。
 
 ## How it works
 
@@ -63,7 +80,9 @@ can't cascade into each other.
 ## Contributing
 
 The dictionary grows from **real samples**. If voice transcription has
-mangled a term for you, [open an issue](../../issues) with:
+mangled a term for you,
+[open a dictionary-sample issue](../../issues/new?template=dictionary-sample.yml)
+with:
 
 1. The garbled text as recognized （误识别写法）
 2. The term you actually said （正确术语）
