@@ -97,4 +97,23 @@ void main() {
     // README documents 59 entries; update both together.
     expect(kDictionary.length, 59);
   });
+
+  group('custom term import/export', () {
+    test('encode then parse round-trips', () {
+      const terms = {'扣密特': 'commit', '我的项目': 'MyProject'};
+      expect(parseCustomTerms(encodeCustomTerms(terms)), terms);
+    });
+
+    test('invalid JSON or non-object returns null', () {
+      expect(parseCustomTerms('not json'), isNull);
+      expect(parseCustomTerms('[1, 2]'), isNull);
+    });
+
+    test('empty, identical and non-string entries are dropped', () {
+      final parsed = parseCustomTerms(
+        '{"扣密特": "commit", "": "x", "同": "同", "数": 1, " 空 ": " y "}',
+      );
+      expect(parsed, {'扣密特': 'commit', '空': 'y'});
+    });
+  });
 }

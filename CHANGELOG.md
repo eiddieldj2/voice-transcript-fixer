@@ -7,6 +7,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ### Added
 
+- Custom-term import/export: export copies your terms as sorted JSON to
+  the clipboard; import pastes JSON back (merged over existing terms,
+  invalid entries dropped). Pure `encodeCustomTerms`/`parseCustomTerms`
+  in `lib/fixer.dart` with unit tests (round-trip, invalid input,
+  filtering)
 - README examples section: three more verified dictation sentences
   (backend/infra, AI tools, mobile/OS — 4/4/5 hits) with before/after,
   plus a direct link to the dictionary-sample issue template from

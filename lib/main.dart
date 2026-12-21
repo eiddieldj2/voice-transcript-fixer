@@ -103,6 +103,62 @@ class _FixerPageState extends State<FixerPage> {
     saveCustomTerms(_customTerms);
   }
 
+
+  Future<void> _exportCustomTerms() async {
+    if (_customTerms.isEmpty) return;
+    await Clipboard.setData(
+      ClipboardData(text: encodeCustomTerms(_customTerms)),
+    );
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('已复制 ${_customTerms.length} 条自定义词条（JSON）')),
+    );
+  }
+
+  Future<void> _importCustomTerms() async {
+    final controller = TextEditingController();
+    final raw = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('导入自定义词条'),
+        content: TextField(
+          controller: controller,
+          minLines: 4,
+          maxLines: 8,
+          decoration: const InputDecoration(
+            hintText: '粘贴导出的 JSON，如 {"扣密特": "commit"}',
+            border: OutlineInputBorder(),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('取消'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, controller.text),
+            child: const Text('导入'),
+          ),
+        ],
+      ),
+    );
+    if (raw == null || !mounted) return;
+    final parsed = parseCustomTerms(raw);
+    if (parsed == null || parsed.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('没解析出词条，请检查 JSON 格式')),
+      );
+      return;
+    }
+    setState(() {
+      _customTerms = {..._customTerms, ...parsed};
+    });
+    saveCustomTerms(_customTerms);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('已导入 ${parsed.length} 条自定义词条')),
+    );
+  }
+
   Future<void> _copy() async {
     final result = _result;
     if (result == null) return;
@@ -234,6 +290,23 @@ class _FixerPageState extends State<FixerPage> {
                 const Text(
                   '把你常被转录搞乱的词加进来，存在这台设备的浏览器里，不上传。',
                   style: TextStyle(fontSize: 13, color: Colors.grey),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    OutlinedButton.icon(
+                      onPressed:
+                          _customTerms.isEmpty ? null : _exportCustomTerms,
+                      icon: const Icon(Icons.upload, size: 18),
+                      label: const Text('导出'),
+                    ),
+                    const SizedBox(width: 8),
+                    OutlinedButton.icon(
+                      onPressed: _importCustomTerms,
+                      icon: const Icon(Icons.download, size: 18),
+                      label: const Text('导入'),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 8),
                 Row(

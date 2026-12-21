@@ -34,7 +34,8 @@ Paste the transcript, hit **修正 (Fix)**, copy the result:
 - **Hit count** — tells you how many terms were fixed.
 - **Custom terms** — add your own mis-recognition → correct-term pairs.
   They are stored in your browser's `localStorage`, never uploaded, and
-  merged over the built-in dictionary.
+  merged over the built-in dictionary. Export them as JSON to the
+  clipboard and import on another device.
 - **Recent history** — your last few fixes, one click to re-copy.
 - **Built-in dictionary** — 59 entries covering Flutter/Dart, Git/GitHub/
   GitLab, AI tools (Codex, ChatGPT, Gemini, OpenAI…), networking
@@ -109,7 +110,7 @@ Pushing to `main` builds and publishes to GitHub Pages via GitHub Actions
 
 - [ ] More dictionary entries from real user samples
 - [ ] Optional AI polish pass (bring your own API key) for homophones
-- [ ] Import/export custom terms
+- [x] Import/export custom terms (clipboard JSON)
 - [ ] PWA install support
 
 ## License

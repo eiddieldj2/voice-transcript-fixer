@@ -5,6 +5,8 @@
 /// `main.dart` imports it; custom-term persistence stays in `main.dart`.
 library;
 
+import 'dart:convert';
+
 /// 误识别写法 → 正确术语。同一术语的多个候选写法都保留，
 /// 哪个被真实转录命中就留哪个。
 const Map<String, String> kDictionary = {
@@ -149,3 +151,32 @@ FixResult fixTranscript(String input, Map<String, String> dictionary) {
 const String kDemoSentence =
     '我用弗拉特写页面，扣得克斯负责写代码，泰尔斯凯尔连回家里的机器，'
     '代码推到吉特哈布，用沃克特瑞开分支。';
+
+/// 自定义词条导出：按键排序的 JSON，方便存档或换设备时导入。
+String encodeCustomTerms(Map<String, String> terms) {
+  final keys = terms.keys.toList()..sort();
+  final sorted = {for (final k in keys) k: terms[k]};
+  return const JsonEncoder.withIndent('  ').convert(sorted);
+}
+
+/// 解析导入的自定义词条 JSON。格式不对（不是 JSON 对象）返回 null；
+/// 空键、空值、键值相同、非字符串值的条目直接丢弃，宁可少导不可错导。
+Map<String, String>? parseCustomTerms(String raw) {
+  Object? decoded;
+  try {
+    decoded = jsonDecode(raw);
+  } catch (_) {
+    return null;
+  }
+  if (decoded is! Map) return null;
+  final terms = <String, String>{};
+  for (final entry in decoded.entries) {
+    final from = entry.key.toString().trim();
+    final value = entry.value;
+    if (value is! String) continue;
+    final to = value.trim();
+    if (from.isEmpty || to.isEmpty || from == to) continue;
+    terms[from] = to;
+  }
+  return terms;
+}
