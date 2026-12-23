@@ -37,10 +37,11 @@ Paste the transcript, hit **修正 (Fix)**, copy the result:
   merged over the built-in dictionary. Export them as JSON to the
   clipboard and import on another device.
 - **Recent history** — your last few fixes, one click to re-copy.
-- **Built-in dictionary** — 59 entries covering Flutter/Dart, Git/GitHub/
+- **Built-in dictionary** — 67 entries covering Flutter/Dart, Git/GitHub/
   GitLab, AI tools (Codex, ChatGPT, Gemini, OpenAI…), networking
   (Tailscale, VPN, DNS, SSH…), and common dev vocabulary (Kubernetes,
-  Redis, MongoDB, Tailwind, Node.js, Next.js, Supabase…).
+  Redis, MongoDB, Tailwind, Node.js, Next.js, Supabase, WebSocket,
+  GraphQL, Prisma, Laravel, Spring Boot, MySQL, SQLite, FastAPI…).
 
 ## Examples 示例
 
