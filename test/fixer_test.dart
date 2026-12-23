@@ -94,8 +94,24 @@ void main() {
   });
 
   test('built-in dictionary stays at the documented size', () {
-    // README documents 59 entries; update both together.
-    expect(kDictionary.length, 59);
+    // README documents 67 entries; update both together.
+    expect(kDictionary.length, 67);
+  });
+
+  test('backend/database entries fix, FastAPI wins over API substring', () {
+    // 法斯特艾皮艾 contains 艾皮艾 (API); longest-match-first must
+    // produce FastAPI, not 法斯特API.
+    final result = fixTranscript(
+      '后端用法斯特艾皮艾加迈艾斯丘艾尔，本地缓存用埃斯丘艾尔艾特，'
+      '实时消息走韦伯索克特',
+      kDictionary,
+    );
+
+    expect(result.hits, 4);
+    expect(
+      result.output,
+      '后端用FastAPI加MySQL，本地缓存用SQLite，实时消息走WebSocket',
+    );
   });
 
   group('custom term import/export', () {
