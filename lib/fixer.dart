@@ -69,6 +69,14 @@ const Map<String, String> kDictionary = {
   '诺德杰艾斯': 'Node.js',
   '尼克斯特杰艾斯': 'Next.js',
   '苏帕贝斯': 'Supabase',
+  '韦伯索克特': 'WebSocket',
+  '格拉夫丘艾尔': 'GraphQL',
+  '普里斯马': 'Prisma',
+  '拉拉维尔': 'Laravel',
+  '斯普林布特': 'Spring Boot',
+  '迈艾斯丘艾尔': 'MySQL',
+  '埃斯丘艾尔艾特': 'SQLite',
+  '法斯特艾皮艾': 'FastAPI',
 };
 
 class FixChange {
