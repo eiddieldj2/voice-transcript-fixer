@@ -7,6 +7,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ### Added
 
+- 8 dictionary entries (59 → 67): WebSocket, GraphQL, Prisma, Laravel,
+  Spring Boot, MySQL, SQLite, FastAPI — all unambiguous long forms,
+  following 宁可少修不可错修； a new unit test locks the FastAPI/API
+  longest-match overlap （法斯特艾皮艾 contains 艾皮艾）
 - Custom-term import/export: export copies your terms as sorted JSON to
   the clipboard; import pastes JSON back (merged over existing terms,
   invalid entries dropped). Pure `encodeCustomTerms`/`parseCustomTerms`
