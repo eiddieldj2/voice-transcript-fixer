@@ -7,6 +7,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ### Added
 
+- Static analysis setup: `analysis_options.yaml` including the official
+  `flutter_lints` rule set (new dev dependency), with `avoid_print` and
+  `prefer_final_locals` enabled and missing-param/return promoted to
+  errors — run `flutter analyze` before pushing
 - 8 dictionary entries (59 → 67): WebSocket, GraphQL, Prisma, Laravel,
   Spring Boot, MySQL, SQLite, FastAPI — all unambiguous long forms,
   following 宁可少修不可错修； a new unit test locks the FastAPI/API
