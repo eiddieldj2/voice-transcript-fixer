@@ -1,0 +1,21 @@
+# Static analysis for voice-transcript-fixer.
+# Uses the official flutter_lints rule set (dev dependency in pubspec.yaml)
+# so `flutter analyze` catches common Dart/Flutter mistakes before deploy.
+# Docs: https://dart.dev/tools/analysis
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  errors:
+    # A missing import or type error should fail analysis, not slip through
+    # as info-level noise in CI output.
+    missing_required_param: error
+    missing_return: error
+
+linter:
+  rules:
+    # Keep the pure logic library (lib/fixer.dart) free of debug output;
+    # user-facing feedback belongs in the UI, not print().
+    avoid_print: true
+    # Prefer final for locals that are never reassigned — the replacement
+    # scanner relies on values not changing mid-pass.
+    prefer_final_locals: true
