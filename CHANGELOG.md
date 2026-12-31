@@ -7,6 +7,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ### Added
 
+- Draft autosave: the input transcript is persisted to `localStorage`
+  on every change and restored on page load, so a refresh or accidental
+  tab close doesn't lose the pasted text; 清空 (Clear) removes the draft
 - Static analysis setup: `analysis_options.yaml` including the official
   `flutter_lints` rule set (new dev dependency), with `avoid_print` and
   `prefer_final_locals` enabled and missing-param/return promoted to
