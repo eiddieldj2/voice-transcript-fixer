@@ -36,6 +36,9 @@ Paste the transcript, hit **修正 (Fix)**, copy the result:
   They are stored in your browser's `localStorage`, never uploaded, and
   merged over the built-in dictionary. Export them as JSON to the
   clipboard and import on another device.
+- **Draft autosave** — the pasted transcript is saved to your browser's
+  `localStorage` as you type, so a refresh or accidental tab close doesn't
+  lose it. Hitting 清空 (Clear) deletes the draft too.
 - **Recent history** — your last few fixes, one click to re-copy.
 - **Built-in dictionary** — 67 entries covering Flutter/Dart, Git/GitHub/
   GitLab, AI tools (Codex, ChatGPT, Gemini, OpenAI…), networking
