@@ -14,6 +14,7 @@ import 'fixer.dart';
 void main() => runApp(const FixerApp());
 
 const String _kCustomTermsKey = 'custom_terms_v1';
+const String _kDraftKey = 'draft_input_v1';
 
 Map<String, String> loadCustomTerms() {
   try {
@@ -29,6 +30,28 @@ Map<String, String> loadCustomTerms() {
 void saveCustomTerms(Map<String, String> terms) {
   try {
     html.window.localStorage[_kCustomTermsKey] = jsonEncode(terms);
+  } catch (_) {
+    // localStorage 不可用时静默失败，本次会话内仍然生效。
+  }
+}
+
+/// 输入草稿：粘贴的转录自动存 localStorage，刷新/误关页面不丢失；
+/// 点「清空」时输入变空，草稿随之删除。只存本机，不上传。
+String loadDraft() {
+  try {
+    return html.window.localStorage[_kDraftKey] ?? '';
+  } catch (_) {
+    return '';
+  }
+}
+
+void saveDraft(String text) {
+  try {
+    if (text.isEmpty) {
+      html.window.localStorage.remove(_kDraftKey);
+    } else {
+      html.window.localStorage[_kDraftKey] = text;
+    }
   } catch (_) {
     // localStorage 不可用时静默失败，本次会话内仍然生效。
   }
@@ -69,6 +92,8 @@ class _FixerPageState extends State<FixerPage> {
   void initState() {
     super.initState();
     _customTerms = loadCustomTerms();
+    _input.text = loadDraft();
+    _input.addListener(() => saveDraft(_input.text));
   }
 
   Map<String, String> get _dictionary => {...kDictionary, ..._customTerms};
