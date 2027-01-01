@@ -94,8 +94,8 @@ void main() {
   });
 
   test('built-in dictionary stays at the documented size', () {
-    // README documents 67 entries; update both together.
-    expect(kDictionary.length, 67);
+    // README documents 75 entries; update both together.
+    expect(kDictionary.length, 75);
   });
 
   test('backend/database entries fix, FastAPI wins over API substring', () {
@@ -111,6 +111,19 @@ void main() {
     expect(
       result.output,
       '后端用FastAPI加MySQL，本地缓存用SQLite，实时消息走WebSocket',
+    );
+  });
+
+  test('frontend-tooling entries fix Webpack/ESLint/Prettier/Svelte', () {
+    final result = fixTranscript(
+      '打包用韦伯派克，检查靠埃斯林特，格式化交给普雷提尔，页面是斯维尔特写的',
+      kDictionary,
+    );
+
+    expect(result.hits, 4);
+    expect(
+      result.output,
+      '打包用Webpack，检查靠ESLint，格式化交给Prettier，页面是Svelte写的',
     );
   });
 
