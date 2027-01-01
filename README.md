@@ -40,11 +40,13 @@ Paste the transcript, hit **修正 (Fix)**, copy the result:
   `localStorage` as you type, so a refresh or accidental tab close doesn't
   lose it. Hitting 清空 (Clear) deletes the draft too.
 - **Recent history** — your last few fixes, one click to re-copy.
-- **Built-in dictionary** — 67 entries covering Flutter/Dart, Git/GitHub/
+- **Built-in dictionary** — 75 entries covering Flutter/Dart, Git/GitHub/
   GitLab, AI tools (Codex, ChatGPT, Gemini, OpenAI…), networking
   (Tailscale, VPN, DNS, SSH…), and common dev vocabulary (Kubernetes,
   Redis, MongoDB, Tailwind, Node.js, Next.js, Supabase, WebSocket,
-  GraphQL, Prisma, Laravel, Spring Boot, MySQL, SQLite, FastAPI…).
+  GraphQL, Prisma, Laravel, Spring Boot, MySQL, SQLite, FastAPI,
+  PostgreSQL, Elasticsearch, Terraform, Webpack, ESLint, Prettier,
+  Svelte, Angular…).
 
 ## Examples 示例
 
