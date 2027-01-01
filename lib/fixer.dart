@@ -77,6 +77,14 @@ const Map<String, String> kDictionary = {
   '迈艾斯丘艾尔': 'MySQL',
   '埃斯丘艾尔艾特': 'SQLite',
   '法斯特艾皮艾': 'FastAPI',
+  '波斯特格瑞斯丘艾尔': 'PostgreSQL',
+  '伊拉斯提克瑟奇': 'Elasticsearch',
+  '泰拉福姆': 'Terraform',
+  '韦伯派克': 'Webpack',
+  '埃斯林特': 'ESLint',
+  '普雷提尔': 'Prettier',
+  '斯维尔特': 'Svelte',
+  '安古拉': 'Angular',
 };
 
 class FixChange {
