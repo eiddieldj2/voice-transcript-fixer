@@ -7,6 +7,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ### Added
 
+- 8 dictionary entries (67 → 75): PostgreSQL, Elasticsearch, Terraform,
+  Webpack, ESLint, Prettier, Svelte, Angular — all unambiguous long
+  forms, following 宁可少修不可错修； a new unit test covers the
+  frontend-tooling entries (Webpack/ESLint/Prettier/Svelte)
 - Draft autosave: the input transcript is persisted to `localStorage`
   on every change and restored on page load, so a refresh or accidental
   tab close doesn't lose the pasted text; 清空 (Clear) removes the draft
